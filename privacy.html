@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy for Two Word Songs</title>
+  <meta name="description" content="Two Word Songs collects nothing. No accounts, no signup, no ads, no analytics. Gameplay works fully offline and nothing about you leaves your phone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#161123">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --stage: #161123;
+      --stage-deep: #100c1c;
+      --surface: #211a36;
+      --amber: #fbbf24;
+      --amber-soft: #ffd469;
+      --ink: #f6f2ea;
+      --body: #b7afc9;
+      --muted: #877e9c;
+      --line: rgba(255,255,255,0.09);
+      --nav-height: 64px;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--stage);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--stage-deep);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.45);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
+      color: var(--amber);
+      text-decoration: none;
+      text-shadow: 0 0 14px rgba(251,191,36,0.45);
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 0 14px rgba(251,191,36,0.4);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-right a {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .nav-right a:hover {
+      color: #ffffff;
+    }
+
+    .nav-right a.active {
+      color: #ffffff;
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 2px;
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-right: -8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger svg {
+      display: block;
+    }
+
+    /* ── MOBILE DRAWER ── */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 260px;
+      max-width: 80vw;
+      background: var(--stage-deep);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+      border-left: 1px solid var(--line);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-close {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .drawer-close svg {
+      display: block;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 0;
+    }
+
+    .drawer-links a {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      padding: 16px 28px;
+      transition: background 0.15s;
+    }
+
+    .drawer-links a:hover,
+    .drawer-links a:active {
+      background: rgba(255,255,255,0.08);
+      color: #ffffff;
+    }
+
+    .drawer-links a.active {
+      color: #ffffff;
+      background: rgba(255,255,255,0.06);
+      border-left: 3px solid var(--amber);
+    }
+
+    /* ── POLICY CONTENT ── */
+    .policy-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 24px 100px;
+    }
+
+    .policy-wrap h1 {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 2.3rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .effective-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 40px;
+      font-weight: 500;
+    }
+
+    .lede {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--body);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .policy-wrap h2 {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--amber-soft);
+      margin-top: 40px;
+      margin-bottom: 12px;
+    }
+
+    .policy-wrap p {
+      font-size: 0.975rem;
+      line-height: 1.75;
+      color: var(--body);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .policy-wrap ul {
+      list-style: none;
+      margin: 0 0 14px 0;
+      padding: 0;
+    }
+
+    .policy-wrap ul li {
+      font-size: 0.975rem;
+      line-height: 1.75;
+      color: var(--body);
+      font-weight: 500;
+      padding-left: 22px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .policy-wrap ul li::before {
+      content: '\2713';
+      color: var(--amber);
+      position: absolute;
+      left: 0;
+      font-weight: 900;
+    }
+
+    .policy-wrap strong {
+      color: var(--ink);
+    }
+
+    a.policy-link {
+      color: var(--amber-soft);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 8px 0 24px;
+    }
+
+    .callout p {
+      margin-bottom: 0;
+      color: var(--ink);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 40px 0 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--stage-deep);
+      color: var(--muted);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-top: 1px solid var(--line);
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .nav-right {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+      .policy-wrap {
+        padding: 32px 18px 80px;
+      }
+      .policy-wrap h1 {
+        font-size: 1.8rem;
+      }
+      .brand {
+        font-size: 1.2rem;
+      }
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+      }
+      .footer-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="brand" href="/">
+      <img class="brand-icon" src="icon.png" alt="" />
+      <span>Two Word Songs</span>
+    </a>
+    <div class="nav-right">
+      <a href="/">Home</a>
+      <a href="privacy" class="active">Privacy</a>
+      <a href="get">Download</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" onclick="openDrawer()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <button class="drawer-close" aria-label="Close menu" onclick="closeDrawer()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div class="drawer-links">
+      <a href="/">Home</a>
+      <a href="privacy" class="active">Privacy</a>
+      <a href="get">Download</a>
+      <a href="mailto:info@forourschool.org">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <div class="policy-wrap">
+
+      <h1>Privacy Policy</h1>
+      <p class="effective-date">Last updated: July 19, 2026</p>
+
+      <p class="lede">
+        This Privacy Policy describes how <strong>On The Vine Media, LLC</strong> ("we," "us," or "our") handles information in <strong>Two Word Songs</strong> (the "App"), a pass-and-play party game. The short version: <strong>the App collects nothing.</strong> There are no accounts, no signup, no ads, and no analytics.
+      </p>
+
+      <div class="callout">
+        <p><strong>We do not collect, store, or transmit any personal information about anyone who plays.</strong> The game runs on one phone and nothing about you leaves it.</p>
+      </div>
+
+      <h2>1. Information We Collect</h2>
+      <p>
+        None. The App does not ask for a name, an email address, a phone number, or a login of any kind. It does not read your contacts, location, camera, microphone, or photo library. It does not assign a device identifier or an advertising ID, and it has no microphone use at all, so it never listens to or records any singing.
+      </p>
+
+      <h2>2. What Stays on the Device</h2>
+      <p>
+        When you set up a game you can type in player names. Those names, along with the current game's scores and turn order, are kept only in the App on your device while you play. This information is never sent to us or to anyone else, and we cannot see it. Closing or deleting the App removes it.
+      </p>
+
+      <h2>3. No Ads, No Analytics, No Tracking</h2>
+      <ul>
+        <li>The App contains no advertising and no ad networks.</li>
+        <li>The App uses no third-party analytics, tracking, or crash-reporting tools.</li>
+        <li>The App assigns no advertising ID and no device identifier, and it builds no profile of you.</li>
+        <li>The song catalog, album art, and everything else the game needs ships inside the App, so normal play makes no network requests.</li>
+      </ul>
+
+      <h2>4. Watching a Song Video (Optional)</h2>
+      <p>
+        For some songs, the App offers an optional "Watch the video" button. If you choose to tap it, the App plays that song's official music video from YouTube inside a small in-app viewer. This is the only feature that reaches the internet, and it only happens when you ask for it.
+      </p>
+      <p>
+        When a YouTube video loads, YouTube (a Google service) may receive standard technical request information, such as your device's IP address, in order to deliver the video, and its use of that information is governed by <a class="policy-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. We do not send YouTube any personal information about you, there is no sign-in, and if you never tap the button, no video is ever loaded.
+      </p>
+
+      <h2>5. No Lyrics or Audio</h2>
+      <p>
+        The App never displays, stores, plays, or transcribes song lyrics, and it records no audio. All the singing and guessing happens out loud between the people in the room. The App only tracks whose turn it is, the timer, and who is still in the game.
+      </p>
+
+      <h2>6. Distribution Through App Stores</h2>
+      <p>
+        The App is distributed through the Apple App Store and Google Play. Those platforms may collect their own download and device statistics under their own privacy policies, which we do not control and to which we have no access beyond the aggregate reporting they provide to developers.
+      </p>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        Two Word Songs is a general-audience party game. Because the App collects no personal information from anyone, it collects none from children, and there is nothing about a child for us to store, share, or sell. If a future version ever needed to collect personal information, we would update this policy first and put appropriate protections in place before any collection began. We have no plans to do so.
+      </p>
+
+      <h2>8. Data Security</h2>
+      <p>
+        Because we hold no data about you, there is no server, database, or account for anyone to breach. Anything the game keeps on your device is protected by the device's own operating-system security.
+      </p>
+
+      <h2>9. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top. Continued use of the App after changes are posted constitutes your acceptance of the updated policy.
+      </p>
+
+      <h2>10. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy, contact us at:
+      </p>
+      <p>
+        <strong>On The Vine Media, LLC</strong><br />
+        Email: <a class="policy-link" href="mailto:info@forourschool.org">info@forourschool.org</a>
+      </p>
+
+      <hr class="divider" />
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="privacy">Privacy Policy</a>
+      <a href="get">Download</a>
+    </div>
+    <p>&copy; <span id="year"></span> On The Vine Media, LLC. All rights reserved.</p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function openDrawer() {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+</body>
+</html>

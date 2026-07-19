@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Word Songs</title>
+  <meta name="description" content="A pass-and-play party game for one phone. Sing two words from a song, everyone guesses, and the last singer standing wins. No accounts, no wifi, no lyrics stored." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <meta property="og:title" content="Two Word Songs" />
+  <meta property="og:description" content="A pass-and-play party game for one phone. Sing two words, everyone guesses, last singer standing wins." />
+  <meta property="og:image" content="featured.png" />
+  <meta name="robots" content="all">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#161123">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --stage: #161123;
+      --stage-deep: #100c1c;
+      --surface: #211a36;
+      --surface-2: #2a2142;
+      --amber: #fbbf24;
+      --amber-soft: #ffd469;
+      --green: #34d399;
+      --red: #f87171;
+      --ink: #f6f2ea;
+      --body: #b7afc9;
+      --muted: #877e9c;
+      --line: rgba(255,255,255,0.09);
+      --nav-height: 64px;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--stage);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--stage-deep);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.45);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
+      color: var(--amber);
+      text-decoration: none;
+      text-shadow: 0 0 14px rgba(251,191,36,0.45);
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 0 14px rgba(251,191,36,0.4);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-right a {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .nav-right a:hover {
+      color: #ffffff;
+    }
+
+    .nav-right a.active {
+      color: #ffffff;
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 2px;
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-right: -8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger svg {
+      display: block;
+    }
+
+    /* ── MOBILE DRAWER ── */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 260px;
+      max-width: 80vw;
+      background: var(--stage-deep);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+      border-left: 1px solid var(--line);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-close {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .drawer-close svg {
+      display: block;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 0;
+    }
+
+    .drawer-links a {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      padding: 16px 28px;
+      transition: background 0.15s;
+    }
+
+    .drawer-links a:hover,
+    .drawer-links a:active {
+      background: rgba(255,255,255,0.08);
+      color: #ffffff;
+    }
+
+    .drawer-links a.active {
+      color: #ffffff;
+      background: rgba(255,255,255,0.06);
+      border-left: 3px solid var(--amber);
+    }
+
+    /* ── HOME HERO ── */
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: calc(100vh - var(--nav-height));
+      padding: 60px 80px;
+      gap: 60px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-headline {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      color: var(--ink);
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-headline .glow {
+      color: var(--amber);
+      text-shadow: 0 0 24px rgba(251,191,36,0.5), 0 0 6px rgba(251,191,36,0.5);
+    }
+
+    .hero-tagline {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      color: var(--amber-soft);
+      line-height: 1.4;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-subtext {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--body);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .store-badges {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .store-badge {
+      display: inline-block;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .store-badge:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .store-badge img {
+      width: 180px;
+      height: auto;
+      display: block;
+    }
+
+    /* ── HERO RIGHT: app image ── */
+    .hero-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 520px;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.55);
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      background: var(--stage-deep);
+      padding: 84px 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .features-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .features-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .features-sub {
+      text-align: center;
+      color: var(--body);
+      font-weight: 500;
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251,191,36,0.4);
+    }
+
+    .feature-card h3 {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--amber-soft);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--body);
+      line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      padding: 84px 32px;
+    }
+
+    .how-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .how-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 30px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--stage);
+      background: var(--amber);
+      box-shadow: 0 0 18px rgba(251,191,36,0.35);
+    }
+
+    .step-body h3 {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-weight: 500;
+      font-size: 0.98rem;
+      color: var(--body);
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--stage-deep);
+      color: var(--muted);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-top: 1px solid var(--line);
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        padding: 44px 28px;
+        text-align: center;
+        align-items: center;
+      }
+      .hero-left {
+        align-items: center;
+      }
+      .hero-subtext {
+        max-width: 100%;
+      }
+      .store-badges {
+        justify-content: center;
+      }
+      .hero-image {
+        max-width: 460px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-right {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+      .features, .how {
+        padding: 56px 20px;
+      }
+      .features-title, .how-title {
+        font-size: 1.6rem;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .hero {
+        padding: 32px 20px;
+        gap: 40px;
+      }
+      .store-badge img {
+        width: 160px;
+      }
+      .hero-image {
+        max-width: 360px;
+      }
+      .brand {
+        font-size: 1.2rem;
+      }
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+      }
+      .footer-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="brand" href="/">
+      <img class="brand-icon" src="icon.png" alt="" />
+      <span>Two Word Songs</span>
+    </a>
+    <div class="nav-right">
+      <a href="/" class="active">Home</a>
+      <a href="privacy">Privacy</a>
+      <a href="get">Download</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" onclick="openDrawer()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <button class="drawer-close" aria-label="Close menu" onclick="closeDrawer()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div class="drawer-links">
+      <a href="/" class="active">Home</a>
+      <a href="privacy">Privacy</a>
+      <a href="get">Download</a>
+      <a href="mailto:info@forourschool.org">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+
+      <div class="hero-left">
+        <h1 class="hero-headline">Sing <span class="glow">two words</span> from a song and hope someone guesses it</h1>
+        <p class="hero-tagline">The pass-and-play party game that gets the whole room singing.</p>
+        <p class="hero-subtext">
+          No accounts, no signup, and no wifi needed.
+        </p>
+
+        <div class="store-badges">
+          <a class="store-badge" href="get" aria-label="Download on the App Store">
+            <img src="apple.svg" alt="Download on the App Store" />
+          </a>
+          <a class="store-badge" href="get" aria-label="Get it on Google Play">
+            <img src="google.svg" alt="Get it on Google Play" />
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img class="hero-image" src="featured.png" alt="Two Word Songs" />
+      </div>
+
+    </section>
+
+    <section class="features">
+      <div class="features-inner">
+        <h2 class="features-title">Built for game night</h2>
+        <p class="features-sub">Everything a party game needs and nothing it does not. Open it up and start singing.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>One phone, pass and play</h3>
+            <p>No second device, no accounts, no signup. It works for 3 to 20 players sitting around one phone, and the mic passes to the next player automatically.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Three ways to play</h3>
+            <p>Let the app deal you a real song, hand you a theme like a decade or a Disney movie to sing from, or just sing anything you want. Pick the mode that fits your group.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Hundreds of songs</h3>
+            <p>Trim the pool to the categories you like (decades, genres, holiday, and more), then let the app deal a well known track, album art and all.</p>
+          </div>
+          <div class="feature-card">
+            <h3>One call per round</h3>
+            <p>The whole table guesses together. The singer makes a single call with a giant check or X, and there is an undo for friendly disputes.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Keep the vibe going</h3>
+            <p>A built-in guess timer keeps rounds moving, with an optional alarm. Songs with a video can be replayed in the app so the room can hear the real track.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Works offline</h3>
+            <p>Gameplay needs no internet at all. No microphone, no lyrics stored anywhere, no ads, and nothing collected about you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="how-inner">
+        <h2 class="how-title">How a round works</h2>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Sing two words</h3>
+            <p>On your turn you sing exactly two words from a song out loud. Words from the title do not count, and saying the title is never allowed.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>The room guesses</h3>
+            <p>Everyone shouts guesses together, players who are out included. There is no turn order and no per-guess judging, just the whole table trying to name the song.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Make the call</h3>
+            <p>Somebody got it? Tap the check and you are safe. Nobody did? Tap the X and you are out. The mic rotates, and the last singer still in wins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="privacy">Privacy Policy</a>
+      <a href="get">Download</a>
+      <a href="mailto:info@forourschool.org">Contact</a>
+    </div>
+    <p>&copy; <span id="year"></span> On The Vine Media, LLC. All rights reserved.</p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function openDrawer() {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+</body>
+</html>
